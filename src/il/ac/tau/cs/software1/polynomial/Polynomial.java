@@ -97,15 +97,18 @@ public class Polynomial {
     	for (int i = 0; i < coffs.length; i++) {
         	result[i] = coffs[i] * a;
     	}
-    	return new Polynomial(result);
+    return new Polynomial(result);
 }
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+    	double sum = 0.0;
+    	for (int i = 0; i < coffs.length; i++) {
+        	sum += coffs[i] * Math.pow(x, i);
+    	}
+    	return sum;
 	}
 
 	/*
