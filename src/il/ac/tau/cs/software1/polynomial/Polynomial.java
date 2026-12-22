@@ -119,8 +119,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+    // The derivative of a constant is the zero polynomial
+    	if (coffs.length == 1) {
+        	return new Polynomial();
+    	}
+    	double[] result = new double[coffs.length - 1];
+    	for (int i = 1; i < coffs.length; i++) {
+        	result[i - 1] = i * coffs[i];
+    	}
+    	return new Polynomial(result);
 	}
 
 	/*
