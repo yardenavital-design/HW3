@@ -79,9 +79,13 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
-	}
+    	int maxDegree = Math.max(this.getDegree(), polynomial.getDegree());
+    	double[] result = new double[maxDegree + 1];
+    	for (int i = 0; i <= maxDegree; i++) {
+        	result[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+    	}
+    	return new Polynomial(result);
+}
 
 	/*
 	 * Multiplies this polynomial by the number a, and returns the result as a new polynomial.
@@ -89,9 +93,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
-	}
+    	double[] result = new double[coffs.length];
+    	for (int i = 0; i < coffs.length; i++) {
+        	result[i] = coffs[i] * a;
+    	}
+    	return new Polynomial(result);
+}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
